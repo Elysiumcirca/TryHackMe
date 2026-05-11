@@ -1,0 +1,282 @@
+Install software in a Linux distribution
+
+Task 1. Ensure that APT is installed
+
+Check that the APT application is installed to manage applications, run the apt command in the Bash shell. 
+
+1 apt
+
+apt displays basic usage information including version information and a description of the tool:
+
+1 apt 1.8.2.3 (amd64)
+2 Usage: apt [options] command
+
+
+3 apt is a commandline package manager and provides commands for
+4 searching and managing as well as querying information about packages.
+5 It provides the same functionality as the specialized APT tools,
+6 like apt-get and apt-cache, but enables options more suitable for
+7 interactive use by default.
+8 … 
+
+
+
+Task 2. Install and uninstall the Suricata application
+
+Install Suricata, a network analysis tool used for intrusion detection, verify that it’s installed correctly,  then uninstall the application.
+
+1 sudo apt install suricata
+
+1 suricata
+
+
+1 sudo apt remove suricata
+
+
+Once Suricata is uninstalled the output shows an error message:
+
+1 -bash: /usr/bin/suricata: No such file or directory
+This message indicates that Suricata can't be found anymore. 
+
+When Suricata is installed, version and usage information is listed:
+
+1 Suricata 4.1.2
+2 USAGE: suricata [OPTIONS] [BPF FILTER]
+
+
+3    -c   : path to configuration file
+4   -T         : test configuration file (use with -c)
+
+
+Task 3. Install the tcpdump application
+
+The tcpdump application is a command-line tool that can be used to capture network traffic in  Linux Bash shell. The APT package manager will be used to install tcpdump
+
+1 sudo apt install tcpdump
+
+
+Task 4. List the installed applications
+
+It’s important to validate that all the required applications have been installed, and check that the correct versions are installed as well. Use the APT package manager to list all installed applications by typing apt list in command-line prompt
+
+1 apt list --installed
+ 
+In addition search through the list to find the tcpdump application that was installed, also the Suricata application is not listed because it was uninstalled, notice the specific version of tcpdump that is displayed.
+
+1 ...
+2 tcpdump/oldstable,now 4.9.3-1~deb10u2 amd64 [installed]
+3 ...
+
+
+
+
+Task 5. Reinstall the Suricata application
+
+Reinstall the Suricata application and verify that it has been installed correctly by running the command to install the Suricata application, type sudo apt in command-line prompt
+
+1 sudo apt install suricata
+
+Also use the APT package manager to list the installed application(s) by typing apt list - - installed in  command line
+
+1 apt list --installed
+
+
+3. Search through the list to confirm that the Suricata application has been installed.
+
+The output should include the following lines:
+
+
+1 ...
+2 suricata/oldstable,now 1:4.1.2-2+deb10u1 amd64 [installed]
+3 ...
+4 tcpdump/oldstable,now 4.9.3-1~deb10u2 amd64 [installed]
+5 ...
+
+
+
+
+In this demonstration the Advanced Package Tool (APT) and sudo commands within Linux Bash shell  were used to install and then uninstalled the application by removing software applications. APT simplifies software management in Debian-based Linux distributions by handling dependencies and package installation efficiently. The lab used Suricata and tcpdump as examples of network security tools for monitoring and analyzing traffic. Understanding how to manage software on Linux is an important skill for security analysts as it will be common place for adding and then removing applications.
+
+
+
+
+Filter with Grep
+
+The grep command and piping can be used to search for files and to return specific information from files. As a security analyst, it’s key to know how to find the information you need efficiently with the ability to search for specific strings. 
+
+
+Task 1. Search for error messages in a log file
+
+Navigate to the /home/analyst/logs directory and report on the error messages in the server_logs.txt file by using grep to search the file and output only the entries that are for errors.
+
+Navigate to the /home/analyst/logs directory.
+
+cd logs
+
+
+Use grep to filter the server_logs.txt file, and return all lines containing the text string error.
+
+grep error server_logs.txt
+
+Note: If you enter a command incorrectly and it fails to return to the command-line prompt, you can press CTRL+C to stop the process and force the shell to return to the command-line prompt.
+
+
+
+Task 2. Find files containing specific strings
+
+In this task, you must navigate to the /home/analyst/reports/users directory and use the correct Linux commands and arguments to search for user data files that contain a specific string in their names. Us the command:
+cd /home/analyst/reports/users
+
+
+
+
+Use the pipe character (|), pipe the output of the ls command to the grep command to list only the files containing the string Q1 in their names.
+
+The command to complete this step:
+ls | grep Q1
+
+
+
+There are three files in the reports/users directory that have Q1 in their names.
+
+Note: Piping sends the standard output of one command to the standard input of another command for further processing. In the example, the output of the grep command is piped to the ls command and the output displayed in the shell. List the files that contain the word access in their names using the command
+ls | grep access
+
+
+There are four files in the reports/users directory that have the text string access in their names.
+
+Task 3. Search more file contents
+
+Search for information contained in user files and report on users that were added and deleted from the system by using the /home/analyst/reports/users command  
+ls
+
+
+Search the Q2_deleted_users.txt file for the username abill using the command
+1 grep abill Q2_deleted_users.txt
+
+
+
+
+The username abill is in the Q2_deleted_users.txt file, the command to enter
+1 grep "Human Resources" Q4_added_users.txt
+
+
+
+3. Search the Q4_added_users.txt file to list the users who were added to the Human Resources department.
+
+The command 
+
+
+
+
+Examine input and output in the shell
+
+The echo command is used to understand how the Linux shell accepts user input and displays output. The expr command is used to perform simple calculations while observing how data is processed in the shell environment. This exercise helped build a basic understanding of interacting with the Linux operating system through command-line instructions. As a security analyst, knowing how to enter commands and interpret shell responses, including error messages, is an essential skill.
+
+First, you’ll use the echo command to generate some output in the shell. Second, you’ll use the expr command to perform basic mathematical calculations. Next, you’ll use the clear command to clear the Bash shell window.
+
+1 echo hello
+
+The hello string should be returned. The command echo hello is the input to the shell, and hello is the output from the shell. Then rerun the command including quotation marks around the string data by typing echo "hello" into the shell. It’s important to note the quotation marks are optional, they tell the shell to group a series of characters together - this can be useful in passing a string that contains certain characters that might be otherwise misinterpreted by the command:
+
+1 Hello
+
+1 echo "hello"
+
+Task 2. Generate output with the expr command
+
+The expr command performs basic mathematical calculations and can be useful when you need to quickly perform a calculation. For example the system may show the current amount of alerts 42 alerts, but only 9 required action. The expr command will help calculate how many alerts are false positives so that feedback can be provided to the team that configures the alerts. Also to calculate the number of false positives using the expr command Type expr 32 - 8 into the shell, then subtract the number of alerts that required action from the total number of alerts.
+
+1 expr 32 - 8
+
+
+1 24
+
+24 is the result that should be returned.  
+
+Note: The expr command requires that all terms and operators in an expression are separated by spaces. For example: expr 32 - 8, and not expr 32-8.
+
+Now, to calculate the average number of login attempts that are expected over the course of a year. The factors that are known an average of 3500 login attempts have been made each month so far this year. Calculate the total number of logins expected in a year by multiplying 3500 by 12 using the command expr 3500 * 12 into the shell. The correct result 42000.
+
+1 expr 3500 * 12
+
+
+1 42000
+
+
+Task 3. Clear the Bash shell
+
+Working in a shell environment the screen can become cluttered with data and can be difficult to read what is being worked on, so clearing the screen allows you to create a clutter-free text environment making it easier to focus on the current task. Type clear into the shell. 
+
+1 Clear
+
+1. Generate a new output using the echo command.
+
+In this scenario, locate and analyze the information of certain files located in the /home/analyst directory. First, get the information of the current working directory and display the contents of the directory. Navigate to the reports directory listing the subdirectories it contains. Third,  navigate to the users subdirectory and display the contents of the Q1_added_users.txt file. Finally, you’ll navigate to the logs directory and display the first 10 lines of a file it contains.
+
+Task 1. Get the current directory information
+The pwd command prints the working directory to the screen, it returns the current directory. 
+The output gives you the absolute path to this directory. For example, if you’re in your home directory and your username is analyst, entering pwd returns /home/analyst. 
+Display the working directory using pwd command.
+1 Pwd
+
+
+This will show the current working directory, the home directory.
+1 /home/analyst
+Display the names of the files and directories in the current working directory. 
+1 Ls
+The output showse:
+1 logs  projects  reports  temp
+Note: The cd command accepts absolute and relative paths. An absolute path includes all the directories from the root of the file system and starts with a /. An alternative is a relative path, which is expressed starting from the current directory and starts without the initial /. The above command uses a relative path. The home/analyst is the current working director. The lab starts with four subdirectories in the /home/analystdirectory, namely logs, notes, temp, and reports.
+
+Command for the absolute path:
+1 cd /home/analyst/reports
+
+
+To Display the files and subdirectories in the /home/analyst/reports directory.
+1 ls
+
+The output
+Users
+
+
+Task 3. Locate and read the contents of a file
+
+
+Navigate to the /home/analyst/reports/users directory. 
+cd /home/analyst/reports/users
+
+The above command uses an absolute path. You could also use a relative path as follows:
+cd users
+
+2. List the files in the current directory. 
+ls
+
+3. Display the contents of the Q1_added_users.txt file.
+1 cat Q1_added_users.txt
+
+
+1 cat /home/analyst/reports/users/Q1_added_users.txt
+
+
+Task 4. Navigate to a directory and locate a file
+
+Navigate to a new directory, locate a file, and examine the contents of the file.
+
+1. Navigate to the /home/analyst/logs directory.
+
+
+The command to complete this step:
+1 cd /home/analyst/logs
+
+
+Display the name of the file it contains.
+1 ls
+
+This command will display the following output:
+1 server_logs.txt
+
+The command to display the first 10 lines of this file.
+1 head server_logs.txt
+
+
