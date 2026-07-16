@@ -1,0 +1,226 @@
+SQL Joins
+
+
+
+Task 1 - inner joins
+
+USE bookstorej
+
+SELECT orderinfo.itemid, customer.customername
+FROM orderinfo
+INNER JOIN customer ON orderinfo.customerid=customer.customerid;
+
+
+This query uses an INNER JOIN to combine data from two tables based on a matching values.
+
+USE bookstorej  tells the database to use the bookstorej database before running the query.
+
+SELECT orderinfo.itemid, customer.customername
+* `SELECT` specifies which columns you want to display.
+* `orderinfo.itemid` returns the item ID from the `orderinfo` table.
+* `customer.customername` returns the customer's name from the `customer` table.
+
+The output will have two columns:
+
+| itemid| customername |
+|NULL   | Matt Smith |
+|2    	|Emma Marson |
+|4	    |Steven Jones  |
+|5      | Ellen Winters  |
+
+FROM orderinfo
+
+This says the main table being queried is orderinfo.
+Think of this as the starting table.
+
+Example `orderinfo` table:
+
+| orderid | customerid | itemid |
+| ------- | ---------- | ------ |
+| 101     | 1          | B001   |
+| 102     | 2          | B005   |
+| 103     | 1          | B003   |
+
+INNER JOIN customer
+ON orderinfo.customerid = customer.customerid;
+
+
+What is an INNER JOIN?
+
+An INNER JOIN combines rows from two tables only when the values in the specified columns match.
+
+The matching condition:
+orderinfo.customerid = customer.customerid
+
+This means:
+Look at the `customerid` in the `orderinfo` table.
+Find the row in the `customer` table with the same `customerid`.
+Combine the information into one result.
+
+Why use an INNER JOIN?
+
+Instead of storing the customer's name in every order, the database stores only the `customerid`.
+
+This avoids storing the customer's name repeatedly, reducing duplicated data and making updates easier. 
+
+Essentially the query means:
+Show each ordered item and the name of the customer who ordered it by matching the customer IDs in the `orderinfo` and `customer` tables.
+
+
+Key points to remember:
+SELECT → chooses which columns to display.
+FROM → specifies the starting table.
+INNER JOIN → combines two tables.
+ON → specifies how the tables should be matched.
+Only rows with matching customerid values in both tables are returned. Rows without a match are excluded.
+
+
+This tells SQL to match each book in the item table with the author in the author table where the authorid values are the same.
+
+SELECT i.booktitle, a.authorname
+FROM item AS i
+INNER JOIN author AS a ON i.authorid-a.authorid;
+
+
+
+Task 2 - left joins
+
+Show me everything from the left table, and if there's matching information in the right table, include it. If there isn't, leave those columns blank (NULL). 
+
+SELECT i.booktitle, a.authorname
+FROM item AS i
+LEFT JOIN author AS  a OON i.authorid-a.authorid
+ORDER BY i.booktitle;
+
+This query shows every book in the item table together with the author's name. If a book doesn't have a matching author in the author table, still show the book, but leave the author's name blank (NULL). 
+Then sort the books alphabetically by title.
+
+
+SELECT c.customername, o.itemid
+FROM customer AS c
+LEFT JOIN orderinfo AS o ON c.customerid=o.customerid
+ORDER BY c.customername;
+
+
+
+Task 3 - right joins
+
+A RIGHT JOIN (or RIGHT OUTER JOIN) is the opposite of a LEFT JOIN.
+It returns all rows from the right table, even if there is no matching row in the left table.
+
+
+Easy way to remember
+INNER JOIN → Only matching records.
+LEFT JOIN → Keep everything on the left.
+RIGHT JOIN → Keep everything on the right.
+
+
+SELECT o.itemid, c.customername
+FROM orderinfo AS o
+RIGHT JOIN customer AS c ON o.customerid=c.customerid
+ORDER BY c.customername;
+
+
+
+Task 4 - self-join and cross join
+
+A cross join creates all possible combinations of rows from two tables. It does not use an ON condition because it doesn't match rows—it combines every row from one table with every row from the other. 
+
+SELECT e.firstname AS EmployeeName, em.firstname AS ManagerName
+FROM employees e
+INNER JOIN employees em
+ON e.managerid-em.managerid;
+
+This self join displays each employee's name alongside the name of their manager by joining the employees table to itself.
+
+
+
+Summary:
+employees e represents the employee.
+employees em represents the manager (the same table, but given a different alias).
+The query matches each employee's managerid with the manager's employeeid.
+It displays the employee's first name and their manager's first name.
+
+
+This query uses a CROSS JOIN, which returns every possible combination of rows from the item table and the author table.
+
+SELECT *
+FROM item
+CROSS JOIN author;
+
+SELECT  → Display all columns from both tables.
+FROM item → Start with the item table.
+CROSS JOIN author → Combine every row in item with every row in author.
+
+A CROSS JOIN returns the number of rows in the first table × Number of rows in the second table.
+
+For example:
+5 books × 3 authors = 15 rows
+10 books × 8 authors = 80 rows
+Summary
+
+This query displays all columns from the item and author tables and creates every possible combination of books and authors, without matching them on a common column.
+
+
+
+CROSS JOIN author;
+
+SELECT a.authorname, i.booktitle
+FROM author AS a 
+INNER JOIN item AS i ON a.authorid=i.authorid;
+
+Summary
+author AS a → Starts with the author table.
+INNER JOIN item AS i → Joins the item table.
+ON a.authorid = i.authorid → Matches each author to the books they wrote using the authorid.
+SELECT a.authorname, i.booktitle → Displays the author's name and the title of each of their books.
+
+This query displays each author's name alongside the titles of the books they have written by matching the authorid in the author and item tables using an INNER JOIN.
+
+
+
+Task 5 - UNION and UNION ALL
+
+UNION and UNION ALL are used to combine the results of two or more SELECT queries into one result set.
+
+The SELECT statements must:
+
+Return the same number of columns.
+Have compatible data types in the corresponding columns.
+
+When the code is run like this [
+
+SELECT * FROM supplier;
+
+SELECT city FROM customer
+UNION
+SELECT city FROM supplier
+ORDER BY city;
+
+ ] 
+
+only unique values are brought back, instead of every instances of the values 
+
+UNION ALL also combines the results, but keeps all rows, including duplicates.
+
+
+
+When to use each
+Use UNION when you want a list of unique values.
+Use UNION ALL when you want every row, including duplicates, and typically better performance.
+
+Easy way to remember
+UNION = combine + remove duplicates.
+UNION ALL = combine + keep everything (including duplicates).
+
+SQL joins are used to combine data from two or more tables based on related columns, making it possible to retrieve meaningful information without storing duplicate data. 
+An INNER JOIN returns only rows with matching values in both tables, making it ideal for displaying related records such as customers and their orders. 
+A LEFT JOIN returns all rows from the left table and matching rows from the right table, filling unmatched values with `NULL`, while a RIGHT JOIN does the opposite by returning all rows from the right table. 
+A SELF JOIN joins a table to itself, often used to show relationships within the same table, such as employees and their managers, and a CROSS JOIN creates every possible combination of rows between two tables without requiring a matching condition.
+SQL also provides ways to combine the results of multiple queries. 
+UNION merges the results of two or more `SELECT` statements while removing duplicate rows, whereas UNION ALL keeps every row, including duplicates, and is generally faster because no duplicate checking is required. 
+Both require each `SELECT` statement to return the same number of columns with compatible data types. 
+A simple way to remember the different join types is: INNER JOIN = only matching records, LEFT JOIN = keep everything from the left table, RIGHT JOIN = keep everything from the right table, and CROSS JOIN = every possible combination of rows.
+
+
+
